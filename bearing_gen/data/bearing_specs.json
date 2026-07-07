@@ -1,0 +1,339 @@
+{
+  "_comment": "One entry per partnumber. 'characteristics' holds the catalog dimensions (mm) and part metadata. 'partnumber_info' holds what is decoded from the partnumber itself: manufacturer, family, and each suffix's meaning, recorded as-is for that product (no dictionary shared across products). Suffix 'meaning' is kept verbatim from the manufacturer's catalog wording; unconfirmed fields are left null rather than guessed.",
+  "21314E": {
+    "characteristics": {
+      "d": 70.0,
+      "D": 150.0,
+      "B": 35.0,
+      "d2": 101.0,
+      "D1": 133.0,
+      "b": 6.0,
+      "K": 3.0,
+      "r1_2": 2.1,
+      "rows": 2,
+      "cage_type": "steel",
+      "sealing": "none",
+      "bore_type": "cylindrical"
+    },
+    "partnumber_info": {
+      "manufacturer": "SKF",
+      "family": "spherical_roller_bearing",
+      "suffixes": [
+        {
+          "code": "E",
+          "meaning": "d > 65mm: Two Window-Type Steel Cages, Flangeless Inner Ring, Guide Ring Centered On The Cages (per SKF's suffix table: '<=65mm centered on inner ring, >65mm centered on the cages' -- this bearing has d=70mm)",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        }
+      ]
+    }
+  },
+  "24140CCK30/W33": {
+    "characteristics": {
+      "d": 200.0,
+      "D": 340.0,
+      "B": 140.0,
+      "d2": 226.0,
+      "D1": 284.0,
+      "b": 11.1,
+      "K": 6.0,
+      "r1_2": 3.0,
+      "rows": 2,
+      "cage_type": "steel",
+      "sealing": "none",
+      "bore_type": "tapered_1_30"
+    },
+    "partnumber_info": {
+      "manufacturer": "SKF",
+      "family": "spherical_roller_bearing",
+      "suffixes": [
+        {
+          "code": "CC",
+          "meaning": "Two Window-Type Steel Cages, Flangeless Inner Ring And Guide Ring Centered On The Inner Ring",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "K30",
+          "meaning": "Tapered Bore, Taper 1:30",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "W33",
+          "meaning": "Lubrication Groove And Three Holes In Bearing Outer Ring",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        }
+      ]
+    }
+  },
+  "22336CCJA/W33VA406": {
+    "characteristics": {
+      "d": 180.0,
+      "D": 380.0,
+      "B": 126.0,
+      "d2": 224.0,
+      "D1": 317.0,
+      "b": 22.3,
+      "K": 12.0,
+      "r1_2": 4.0,
+      "rows": 2,
+      "cage_type": "case_hardened_steel",
+      "sealing": "none",
+      "bore_type": "cylindrical"
+    },
+    "partnumber_info": {
+      "manufacturer": "SKF",
+      "family": "spherical_roller_bearing",
+      "suffixes": [
+        {
+          "code": "CC",
+          "meaning": "Two Window-Type Steel Cages, Flangeless Inner Ring And Guide Ring Centered On The Inner Ring",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "JA",
+          "meaning": "Pressed Cage Of Unhardened Sheet Steel, Centred On The Outer Ring",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "W33",
+          "meaning": "Lubrication Groove And Three Holes In Bearing Outer Ring",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "VA406",
+          "meaning": "Bearing For Vibrating Applications With PTFE-Coated Bore. Interchangeable with VA405. VA406 can be fitted on the same axle as a VA405, no alterations of the diameter have to be done to go from VA405 to VA406",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": false
+        }
+      ]
+    }
+  },
+  "22236-2CS5/VT143": {
+    "characteristics": {
+      "d": 180.0,
+      "D": 320.0,
+      "B": 86.0,
+      "d2": 208.0,
+      "D1": 289.0,
+      "b": 16.7,
+      "K": 9.0,
+      "r1_2": 4.0,
+      "rows": 2,
+      "cage_type": "steel",
+      "sealing": "contact_seal_both_sides_hnbr",
+      "bore_type": "cylindrical"
+    },
+    "partnumber_info": {
+      "manufacturer": "SKF",
+      "family": "spherical_roller_bearing",
+      "suffixes": [
+        {
+          "code": "2CS5",
+          "meaning": "Sheet Steel Reinforced Contact Seal Of Hydrogenated Acrylonitrile Butadiene Rubber (HNBR) On Both Sides",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "VT143",
+          "meaning": "Extreme Pressure Grease. Grease Fill 25 to 35% With SKF LGEP2 Grease",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": false
+        }
+      ]
+    }
+  },
+  "BS2-2211-2RSK/VT143": {
+    "characteristics": {
+      "d": 55.0,
+      "D": 100.0,
+      "B": 31.0,
+      "d2": 63.5,
+      "D1": 92.0,
+      "b": 6.0,
+      "K": 3.0,
+      "r1_2": 1.5,
+      "rows": 2,
+      "cage_type": "steel",
+      "sealing": "contact_seal_both_sides_nbr",
+      "bore_type": "tapered_1_12"
+    },
+    "partnumber_info": {
+      "manufacturer": "SKF",
+      "family": "spherical_roller_bearing",
+      "suffixes": [
+        {
+          "code": "2RS",
+          "meaning": "Sheet Steel Reinforced Contact Seal Of Acrylonitrile-Butadiene Rubber (NBR) On Both Sides Of The Bearing",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "K",
+          "meaning": "Tapered Bore, Taper 1:12",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "VT143",
+          "meaning": "Extreme Pressure Grease. Grease Fill 25 to 35% With SKF LGEP2 Grease",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": false
+        }
+      ]
+    }
+  },
+  "24180ECAK30/W33": {
+    "characteristics": {
+      "d": 400.0,
+      "D": 650.0,
+      "B": 250.0,
+      "d2": 467.0,
+      "D1": 559.0,
+      "b": 22.3,
+      "K": 12.0,
+      "r1_2": 6.0,
+      "rows": 2,
+      "cage_type": "machined_brass",
+      "sealing": "none",
+      "bore_type": "tapered_1_30"
+    },
+    "partnumber_info": {
+      "manufacturer": "SKF",
+      "family": "spherical_roller_bearing",
+      "suffixes": [
+        {
+          "code": "ECA",
+          "meaning": "Reinforced Roller Complement, One-Piece Machined Brass Cage, Double-Pronged, Retaining Flanges On The Inner Ring, Guide Ring Centered On The Inner Ring",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "K30",
+          "meaning": "Tapered Bore, Taper 1:30",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "W33",
+          "meaning": "Lubrication Groove And Three Holes In Bearing Outer Ring",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        }
+      ]
+    }
+  },
+  "22322EKJA/VA405": {
+    "characteristics": {
+      "d": 110.0,
+      "D": 240.0,
+      "B": 80.0,
+      "d2": 143.0,
+      "D1": 204.0,
+      "b": 13.9,
+      "K": 7.5,
+      "r1_2": 3.0,
+      "rows": 2,
+      "cage_type": "case_hardened_steel",
+      "sealing": "none",
+      "bore_type": "tapered_1_12"
+    },
+    "partnumber_info": {
+      "manufacturer": "SKF",
+      "family": "spherical_roller_bearing",
+      "suffixes": [
+        {
+          "code": "E",
+          "meaning": "d > 65mm: Two Window-Type Steel Cages, Flangeless Inner Ring, Guide Ring Centered On The Cages (this bearing has d=110mm)",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "K",
+          "meaning": "Tapered Bore, Taper 1:12",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "JA",
+          "meaning": "Pressed Cage Of Unhardened Sheet Steel, Centred On The Outer Ring",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        },
+        {
+          "code": "VA405",
+          "meaning": "Bearings For Vibratory Applications With Surface Hardened Cages",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": false
+        }
+      ]
+    }
+  },
+  "452322M2/W502": {
+    "characteristics": {
+      "d": 110.0,
+      "D": 240.0,
+      "B": 80.0,
+      "d2": null,
+      "D1": null,
+      "b": null,
+      "K": null,
+      "r1_2": null,
+      "rows": 2,
+      "cage_type": "machined_brass",
+      "sealing": "none",
+      "bore_type": "cylindrical"
+    },
+    "partnumber_info": {
+      "manufacturer": "SKF",
+      "family": "spherical_roller_bearing",
+      "suffixes": [
+        {
+          "code": "M2",
+          "meaning": null,
+          "affects_external_dimensions": null,
+          "affects_geometry_estimation": null
+        },
+        {
+          "code": "W502",
+          "meaning": null,
+          "affects_external_dimensions": null,
+          "affects_geometry_estimation": null
+        }
+      ]
+    }
+  },
+  "SRV.20204TN9": {
+    "characteristics": {
+      "d": 20.0,
+      "D": 47.0,
+      "B": 14.0,
+      "d2": null,
+      "D1": null,
+      "b": null,
+      "K": null,
+      "r1_2": null,
+      "rows": 1,
+      "cage_type": "injection_molded_glass_fiber_polyamide",
+      "sealing": "none",
+      "bore_type": "cylindrical"
+    },
+    "partnumber_info": {
+      "manufacturer": "SKF",
+      "family": "spherical_roller_bearing_single_row",
+      "suffixes": [
+        {
+          "code": "TN9",
+          "meaning": "Injection Moulded Cage Of Glass Fibre Reinforced Polyamide 6,6. Rolling Element Centred",
+          "affects_external_dimensions": false,
+          "affects_geometry_estimation": true
+        }
+      ]
+    }
+  }
+}

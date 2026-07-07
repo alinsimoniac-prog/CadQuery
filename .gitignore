@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Salidas generadas por scripts/generate.py (regenerables, no son código fuente)
+output/
+
+# Configuración local de Claude Code (permisos/preferencias de esta máquina)
+.claude/settings.local.json
