@@ -15,7 +15,7 @@ import math
 
 import cadquery as cq
 
-from bearing_gen.geometry.estimation import INNER_RING_RIB_HALF_WIDTH_RATIO
+from bearing_gen.geometry.estimation import CONTACT_CLEARANCE_RATIO, INNER_RING_RIB_HALF_WIDTH_RATIO
 from bearing_gen.models import BearingSpec, GeometryEstimate
 
 # --- Heurísticas visuales del anillo interior (no son dato de catálogo) ---
@@ -106,6 +106,9 @@ def build_inner_ring(spec: BearingSpec, geom: GeometryEstimate) -> cq.Workplane:
     Dw = geom.Dw.value
     z_row = geom.z_row.value
     r_groove = geom.r_groove_local.value
+    pitch_r = geom.roller_pitch_radius.value
+    crown = geom.crown_radius.value
+    clearance = Dw * CONTACT_CLEARANCE_RATIO
 
     r_rib = spec.d2.value / 2 if spec.d2 is not None else dm / 2 + Dw * 0.1
     r_shoulder = r_groove + (r_rib - r_groove) * INNER_RING_SHOULDER_RATIO
@@ -122,23 +125,57 @@ def build_inner_ring(spec: BearingSpec, geom: GeometryEstimate) -> cq.Workplane:
         r_bore_pos = d / 2 + delta
         r_bore_neg = d / 2 - delta
 
-    pts = [
-        (r_rib, z_rib_half),
-        (r_groove, z_row),
-        (r_shoulder, z_shoulder),
-        (r_shoulder, z_edge),
-        (r_bore_pos, z_edge),
-        (r_bore_neg, -z_edge),
-        (r_shoulder, -z_edge),
-        (r_shoulder, -z_shoulder),
-        (r_groove, -z_row),
-        (r_rib, -z_rib_half),
-    ]
+    # --- Pista de rodadura: arco que sigue el perfil abombado real del rodillo ---
+    # En el plano axial, el costado interior del rodillo (inclinado el ángulo de
+    # contacto) es un arco de radio crown centrado en Q = C + (crown - Dw/2)·e1, con
+    # C el centro del rodillo y e1 la dirección radial de contacto. La pista es ese
+    # mismo arco desplazado la holgura (radio crown + clearance desde Q). Con
+    # segmentos rectos, el extremo exterior del barril penetraba en el anillo.
+    hyp = math.sqrt(pitch_r**2 + z_row**2)
+    cos_a, sin_a = pitch_r / hyp, z_row / hyp
+    q = (pitch_r + (crown - Dw / 2) * cos_a, z_row + (crown - Dw / 2) * sin_a)
+    arc_scale = (crown + clearance) / crown
 
-    profile = cq.Workplane("XZ").moveTo(r_rib, 0).lineTo(*pts[0])
-    for pt in pts[1:]:
-        profile = profile.lineTo(*pt)
-    profile = profile.close()
+    def raceway_point(t: float) -> tuple:
+        w = math.sqrt(crown**2 - t**2)
+        return (
+            q[0] + arc_scale * (-t * sin_a - w * cos_a),
+            q[1] + arc_scale * (t * cos_a - w * sin_a),
+        )
+
+    def raceway_t_at_z(z_target: float) -> float:
+        lo, hi = -0.9 * crown, 0.9 * crown
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            if raceway_point(mid)[1] < z_target:
+                lo = mid
+            else:
+                hi = mid
+        return (lo + hi) / 2
+
+    t_in = raceway_t_at_z(z_rib_half)
+    t_out = raceway_t_at_z(z_shoulder)
+    p_in = raceway_point(t_in)
+    p_mid = raceway_point((t_in + t_out) / 2)
+    p_out = raceway_point(t_out)
+
+    profile = (
+        cq.Workplane("XZ")
+        .moveTo(r_rib, 0)
+        .lineTo(r_rib, z_rib_half)
+        .lineTo(*p_in)
+        .threePointArc(p_mid, p_out)
+        .lineTo(r_shoulder, z_shoulder)
+        .lineTo(r_shoulder, z_edge)
+        .lineTo(r_bore_pos, z_edge)
+        .lineTo(r_bore_neg, -z_edge)
+        .lineTo(r_shoulder, -z_edge)
+        .lineTo(r_shoulder, -z_shoulder)
+        .lineTo(p_out[0], -p_out[1])
+        .threePointArc((p_mid[0], -p_mid[1]), (p_in[0], -p_in[1]))
+        .lineTo(r_rib, -z_rib_half)
+        .close()
+    )
 
     solid = profile.revolve(360).val()
 
@@ -188,11 +225,15 @@ def _axis_angle_to_align(a: tuple, b: tuple) -> tuple:
 
 
 def _place_roller(roller: cq.Shape, pitch_r: float, angle_deg: float, row_z: float) -> cq.Shape:
-    """Inclina el eje del rodillo para que, extendido, pase por el centro de la esfera
-    de la pista exterior (el origen) — el ángulo de contacto real que autoalinea el
-    rodamiento — y lo coloca en su posición sobre el círculo de paso."""
+    """Orienta el rodillo con su eje casi paralelo al eje del rodamiento, inclinado solo
+    el ángulo de contacto: perpendicular (en el plano axial) a la línea que une el centro
+    de la esfera exterior (el origen) con el centro del rodillo. Así el barril queda
+    reclinado contra la pista esférica exterior — rodando sobre ella con su costado
+    abombado, con el crown radius concéntrico a R_outer — en vez de apuntando hacia ella.
+    El extremo exterior (más alejado de z=0) se inclina hacia el agujero, siguiendo cómo
+    la esfera exterior se estrecha al alejarse del plano central."""
     hyp = math.sqrt(pitch_r**2 + row_z**2)
-    tilt_axis, tilt_angle = _axis_angle_to_align((0.0, 0.0, 1.0), (pitch_r / hyp, 0.0, row_z / hyp))
+    tilt_axis, tilt_angle = _axis_angle_to_align((0.0, 0.0, 1.0), (-row_z / hyp, 0.0, pitch_r / hyp))
 
     placed = roller.rotate((0, 0, 0), tilt_axis, tilt_angle)
     placed = placed.rotate((0, 0, 0), (0, 0, 1), angle_deg)
