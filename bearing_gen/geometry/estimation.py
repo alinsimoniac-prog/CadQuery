@@ -148,6 +148,17 @@ def estimate_contact_geometry(R_outer: Value, z_row: Value, Dw: Value) -> tuple[
     return roller_pitch_radius, r_groove_local
 
 
+def estimate_r_rib(spec: BearingSpec, dm: Value, Dw: Value) -> Value:
+    if spec.d2 is not None:
+        return Value(spec.d2.value / 2, DataSource.EXACT_DATASHEET, "r_rib = d2/2 (ficha)")
+    r_rib = dm.value / 2 + Dw.value * 0.1
+    return Value(
+        r_rib,
+        DataSource.ESTIMATED_GEOMETRY_LOW_FIDELITY,
+        "r_rib = dm/2 + Dw*0.1 (fallback, sin d2 en ficha)",
+    )
+
+
 def estimate_geometry(spec: BearingSpec) -> GeometryEstimate:
     dm = pitch_diameter(spec.d, spec.D)
     gap = radial_gap(spec.d2, spec.D1)
@@ -155,6 +166,7 @@ def estimate_geometry(spec: BearingSpec) -> GeometryEstimate:
     R_outer = estimate_R_outer(dm, spec.D1)
     z_row = estimate_row_center_z(spec.B)
     roller_pitch_radius, r_groove_local = estimate_contact_geometry(R_outer, z_row, Dw)
+    r_rib = estimate_r_rib(spec, dm, Dw)
 
     fill_factor = estimate_fill_factor(spec.partnumber.suffixes)
     pitch_diameter_at_row = Value(roller_pitch_radius.value * 2, roller_pitch_radius.source)
@@ -184,5 +196,6 @@ def estimate_geometry(spec: BearingSpec) -> GeometryEstimate:
         z_row=z_row,
         roller_pitch_radius=roller_pitch_radius,
         r_groove_local=r_groove_local,
+        r_rib=r_rib,
         fidelity_notes=notes,
     )

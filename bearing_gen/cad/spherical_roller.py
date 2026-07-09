@@ -102,7 +102,6 @@ def build_outer_ring(spec: BearingSpec, geom: GeometryEstimate) -> cq.Workplane:
 def build_inner_ring(spec: BearingSpec, geom: GeometryEstimate) -> cq.Workplane:
     d = spec.d.value
     B = spec.B.value
-    dm = geom.dm.value
     Dw = geom.Dw.value
     z_row = geom.z_row.value
     r_groove = geom.r_groove_local.value
@@ -110,7 +109,7 @@ def build_inner_ring(spec: BearingSpec, geom: GeometryEstimate) -> cq.Workplane:
     crown = geom.crown_radius.value
     clearance = Dw * CONTACT_CLEARANCE_RATIO
 
-    r_rib = spec.d2.value / 2 if spec.d2 is not None else dm / 2 + Dw * 0.1
+    r_rib = geom.r_rib.value
     r_shoulder = r_groove + (r_rib - r_groove) * INNER_RING_SHOULDER_RATIO
 
     z_rib_half = B * INNER_RING_RIB_HALF_WIDTH_RATIO

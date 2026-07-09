@@ -90,6 +90,7 @@ class GeometryEstimate:
     z_row: Optional[Value] = None
     roller_pitch_radius: Optional[Value] = None
     r_groove_local: Optional[Value] = None
+    r_rib: Optional[Value] = None
     hueco_radial: Optional[Value] = None
     fidelity_notes: list[str] = field(default_factory=list)
 
