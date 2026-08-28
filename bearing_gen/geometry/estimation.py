@@ -29,11 +29,20 @@ GAP_FACTOR = 0.95            # Dw como fracción del hueco radial (D1-d2)/2 disp
 FALLBACK_DW_FACTOR = 0.30    # Dw como fracción de (D-d)/2 si no hay d2/D1 en la ficha
 BASE_FILL_FACTOR = 0.88      # factor de llenado base (rango 0.85-0.95 acordado)
 E_SUFFIX_FILL_BONUS = 0.03   # sufijo E (diseño reforzado) → más elementos rodantes
-LW_DW_RATIO = 0.95           # longitud efectiva del rodillo como fracción de Dw
-ROW_AXIAL_SPAN_FACTOR = 0.42 # fracción de B disponible por hilera (deja hueco para reborde central + hombros)
+LW_DW_RATIO = 1.10           # longitud efectiva del rodillo como fracción de Dw (>1: lee como rodillo, no como bola)
+ROW_CROSSING_MARGIN_RATIO = 0.05  # holgura extra en los topes anti-cruce (z=0) y anti-asome (z=±B/2), como fracción de Dw
+CAGE_RIM_RESERVE_RATIO = 0.08     # sitio reservado en el tope exterior para el carril sólido de la jaula, fracción de Dw
+                                    # (debe ser >= CAGE_RIM_THICKNESS_RATIO en spherical_roller.py, o el carril no cabrá)
+SEAL_AXIAL_RESERVE_RATIO = 0.08   # sitio reservado en el tope exterior para el grosor del sello (si
+                                    # spec.sealing != "none"), fracción de B -- debe coincidir con
+                                    # SEAL_AXIAL_THICKNESS_RATIO en spherical_roller.py, o el rodillo
+                                    # asomará dentro del sello
+SEAL_AXIAL_RECESS_RESERVE_RATIO = 0.02  # sitio reservado ADEMÁS por el recess del sello (su cara no
+                                    # empieza en B/2, se mete un poco hacia dentro) -- debe coincidir con
+                                    # SEAL_AXIAL_RECESS_RATIO en spherical_roller.py
 INNER_RING_RIB_HALF_WIDTH_RATIO = 0.08  # mitad del ancho del reborde central, como fracción de B
                                           # (vive aquí porque Lw necesita el mismo número que usa el anillo interior)
-ROW_CENTER_FACTOR = 0.25     # posición axial del centro de cada hilera, como fracción de B
+ROW_CENTER_FACTOR = 0.27     # posición axial del centro de cada hilera, como fracción de B
 R_OUTER_FALLBACK_K = 1.10    # R_outer ≈ k * dm/2 cuando no hay D1 en la ficha
 CROWN_CLEARANCE_RATIO = 0.03 # holgura crown_radius vs R_outer, como fracción de R_outer
 CONTACT_CLEARANCE_RATIO = 0.03  # holgura visual rodillo-pista en cada contacto, como fracción de Dw
@@ -86,13 +95,37 @@ def estimate_Z_per_row(pitch_diameter_at_row: Value, Dw: Value, fill_factor: flo
     )
 
 
-def estimate_Lw(Dw: Value, B: Value) -> Value:
+def estimate_Lw(Dw: Value, B: Value, z_row: Value, roller_pitch_radius: Value, sealed: bool = False) -> Value:
+    """Limita Lw por dos restricciones físicas independientes, ambas derivadas de la
+    trigonometría real de la inclinación (no de una fracción arbitraria de B): que el rodillo
+    no invada z=0 (donde vive el rodillo espejo de la otra hilera) y que no asome por la cara
+    física del anillo en z=±B/2. En ambos casos se usa Dw/2 (radio máximo real, en t=0) en vez
+    del radio ya afilado de la punta del rodillo, como cota conservadora — así nunca se queda
+    corta de margen real, ni cerca del centro ni cerca del borde.
+
+    El tope exterior también reserva sitio para el carril sólido de la jaula (CAGE_RIM_...
+    en spherical_roller.py): sin esa reserva, Lw ocupa hasta el último milímetro disponible y
+    a la jaula no le queda banda libre donde cerrar su corona — cada puente entre ventanas
+    queda como una cuña suelta en vez de una pieza conectada. Si el producto lleva sello
+    (sealed=True) también reserva sitio para él (SEAL_AXIAL_...): el sello vive embebido justo
+    en ese mismo tope exterior (ver _cut_seal_recess en spherical_roller.py), y sin esta reserva
+    el rodillo asomaba dentro de su banda."""
     ideal = Dw.value * LW_DW_RATIO
-    max_available = B.value * ROW_AXIAL_SPAN_FACTOR
+
+    hyp = math.hypot(roller_pitch_radius.value, z_row.value)
+    cos_a, sin_a = roller_pitch_radius.value / hyp, z_row.value / hyp
+    margin = Dw.value * ROW_CROSSING_MARGIN_RATIO
+    rim_reserve = Dw.value * CAGE_RIM_RESERVE_RATIO
+    seal_reserve = B.value * (SEAL_AXIAL_RESERVE_RATIO + SEAL_AXIAL_RECESS_RESERVE_RATIO) if sealed else 0.0
+
+    max_half_Lw_no_crossing = (z_row.value - Dw.value / 2 * sin_a - margin) / cos_a
+    max_half_Lw_outer_edge = (B.value / 2 * 0.98 - rim_reserve - seal_reserve - z_row.value - Dw.value / 2 * sin_a) / cos_a
+
+    max_available = 2 * max(0.0, min(max_half_Lw_no_crossing, max_half_Lw_outer_edge))
     lw = min(ideal, max_available)
     note = "Lw = Dw*{:.2f}".format(LW_DW_RATIO)
     if lw < ideal:
-        note += f" recortado a {ROW_AXIAL_SPAN_FACTOR}*B por espacio axial disponible"
+        note += f" recortado a {max_available:.2f}mm por espacio axial disponible"
     return Value(lw, Dw.source, note)
 
 
@@ -171,7 +204,7 @@ def estimate_geometry(spec: BearingSpec) -> GeometryEstimate:
     fill_factor = estimate_fill_factor(spec.partnumber.suffixes)
     pitch_diameter_at_row = Value(roller_pitch_radius.value * 2, roller_pitch_radius.source)
     Z_per_row = estimate_Z_per_row(pitch_diameter_at_row, Dw, fill_factor)
-    Lw = estimate_Lw(Dw, spec.B)
+    Lw = estimate_Lw(Dw, spec.B, z_row, roller_pitch_radius, sealed=(spec.sealing != "none"))
     crown_radius = estimate_crown_radius(R_outer)
 
     notes = []
