@@ -15,9 +15,14 @@ class UnknownPartnumberError(Exception):
     pass
 
 
-def load_datasheet(partnumber: str) -> dict:
+def load_all_datasheets() -> dict:
     with open(_DATA_PATH, "r", encoding="utf-8") as f:
         table = json.load(f)
+    return {k: v for k, v in table.items() if not k.startswith("_")}
+
+
+def load_datasheet(partnumber: str) -> dict:
+    table = load_all_datasheets()
 
     key = partnumber.strip().upper()
     if key not in table:

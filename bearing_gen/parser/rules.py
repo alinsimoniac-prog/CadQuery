@@ -35,12 +35,12 @@ def _bore_code_to_mm(bore_code: str) -> Value:
     return Value(float(int(bore_code) * 5), DataSource.EXACT_RULE, "código de agujero × 5 (regla ISO)")
 
 
-def parse_partnumber(raw: str) -> ParsedPartNumber:
-    """Intenta parsear un partnumber. Lanza UnrecognizedPartNumberError si no hay ficha
-    registrada para él en bearing_specs.json (ese es el punto de entrada para un
-    fallback vía LLM, no implementado aquí)."""
+def parse_partnumber_record(raw: str, record: dict) -> ParsedPartNumber:
+    """Misma lógica que parse_partnumber, pero a partir de un record ya en memoria
+    (characteristics + partnumber_info) en vez de leerlo de bearing_specs.json. Es lo que
+    usa la API para partnumbers que llegan en el propio request y no están registrados
+    en el fichero estático."""
     cleaned = raw.strip().upper()
-    record = load_datasheet(raw)
     info = record["partnumber_info"]
 
     suffixes = [SuffixMeaning(**s) for s in info.get("suffixes", [])]
@@ -75,3 +75,11 @@ def parse_partnumber(raw: str) -> ParsedPartNumber:
         suffixes=suffixes,
         recognized=True,
     )
+
+
+def parse_partnumber(raw: str) -> ParsedPartNumber:
+    """Intenta parsear un partnumber. Lanza UnrecognizedPartNumberError si no hay ficha
+    registrada para él en bearing_specs.json (ese es el punto de entrada para un
+    fallback vía LLM, no implementado aquí)."""
+    record = load_datasheet(raw)
+    return parse_partnumber_record(raw, record)

@@ -8,42 +8,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from bearing_gen.cad.spherical_roller import build_bearing_assembly
 from bearing_gen.data.specs import load_datasheet
 from bearing_gen.export.glb import export_glb
-from bearing_gen.geometry.estimation import estimate_geometry
-from bearing_gen.models import BearingSpec, DataSource, Value
-from bearing_gen.parser.rules import parse_partnumber
+from bearing_gen.pipeline import generate_assembly
 
 DEFAULT_PARTNUMBER = "21314E"
 
 
-def _optional_value(ficha: dict, key: str) -> Value | None:
-    return Value(ficha[key], DataSource.EXACT_DATASHEET, "aprox. ficha") if ficha.get(key) is not None else None
-
-
-def build_spec(partnumber: str) -> BearingSpec:
-    parsed = parse_partnumber(partnumber)
-    ficha = load_datasheet(partnumber)["characteristics"]
-
-    return BearingSpec(
-        partnumber=parsed,
-        d=Value(ficha["d"], DataSource.EXACT_DATASHEET),
-        D=Value(ficha["D"], DataSource.EXACT_DATASHEET),
-        B=Value(ficha["B"], DataSource.EXACT_DATASHEET),
-        d2=_optional_value(ficha, "d2"),
-        D1=_optional_value(ficha, "D1"),
-        b=_optional_value(ficha, "b"),
-        K=_optional_value(ficha, "K"),
-        r1_2=_optional_value(ficha, "r1_2"),
-        rows=ficha["rows"],
-        cage_type=ficha["cage_type"],
-        sealing=ficha["sealing"],
-        bore_type=ficha["bore_type"],
-    )
-
-
-def print_report(spec: BearingSpec, geom) -> None:
+def print_report(spec, geom) -> None:
     print(f"Partnumber: {spec.partnumber.raw}")
     print(f"  Fabricante: {spec.partnumber.manufacturer}")
     print(f"  Familia: {spec.partnumber.family}")
@@ -74,11 +46,9 @@ def print_report(spec: BearingSpec, geom) -> None:
 def main():
     partnumber = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PARTNUMBER
 
-    spec = build_spec(partnumber)
-    geom = estimate_geometry(spec)
+    record = load_datasheet(partnumber)
+    assembly, spec, geom = generate_assembly(partnumber, record)
     print_report(spec, geom)
-
-    assembly = build_bearing_assembly(spec, geom)
 
     output_dir = Path(__file__).resolve().parent.parent / "output"
     output_dir.mkdir(exist_ok=True)

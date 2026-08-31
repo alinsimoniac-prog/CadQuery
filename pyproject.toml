@@ -5,6 +5,8 @@ description = "Generación paramétrica de modelos 3D de rodamientos industriale
 requires-python = ">=3.11"
 dependencies = [
     "cadquery>=2.8.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
 ]
 
 [build-system]
