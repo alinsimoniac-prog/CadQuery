@@ -18,6 +18,54 @@ import cadquery as cq
 from bearing_gen.geometry.estimation import CONTACT_CLEARANCE_RATIO, INNER_RING_RIB_HALF_WIDTH_RATIO
 from bearing_gen.models import BearingSpec, GeometryEstimate
 
+# --- Cobertura del generador: qué formas sabe construir HOY este módulo ---
+# No es validación de datos (eso es cosa del schema/parser) -- es una comprobación de
+# cobertura, sobre los campos que seleccionan una rama de generación distinta (no cotas
+# numéricas: esas ya tienen heurística de respaldo en geometry/estimation.py). Un valor
+# ausente (None) nunca está en ningún conjunto soportado, así que falla igual que un
+# valor reconocido pero no implementado, sin necesitar un caso especial por campo.
+SUPPORTED_FAMILIES = {"spherical_roller_bearing"}
+SUPPORTED_ROWS = {2}
+SUPPORTED_SEALING = {
+    "none",
+    "sealed",
+    "2rs",
+    "2rs5",
+    "contact_seal_both_sides_nbr",
+    "contact_seal_both_sides_hnbr",
+}
+
+
+def _is_supported_bore_type(bore_type) -> bool:
+    if bore_type == "cylindrical":
+        return True
+    if not isinstance(bore_type, str) or not bore_type.startswith("tapered_"):
+        return False
+    parts = bore_type.split("_")
+    return len(parts) == 3 and parts[1].isdigit() and parts[2].isdigit()
+
+
+def check_supported(spec: BearingSpec) -> list[str]:
+    """Comprueba si BearingSpec describe una forma que este módulo sabe construir hoy.
+    Devuelve la lista de motivos de rechazo (vacía si se puede generar). No genera nada
+    ni lanza excepciones -- lo que se haga con el resultado (rechazar, avisar, etc.) es
+    decisión de quien llama."""
+    reasons = []
+
+    if spec.partnumber.family not in SUPPORTED_FAMILIES:
+        reasons.append(f"family no soportada: {spec.partnumber.family!r} (soportadas: {sorted(SUPPORTED_FAMILIES)})")
+
+    if spec.rows not in SUPPORTED_ROWS:
+        reasons.append(f"rows no soportado: {spec.rows!r} (soportados: {sorted(SUPPORTED_ROWS)})")
+
+    if not _is_supported_bore_type(spec.bore_type):
+        reasons.append(f"bore_type no soportado: {spec.bore_type!r}")
+
+    if spec.sealing not in SUPPORTED_SEALING:
+        reasons.append(f"sealing no soportado: {spec.sealing!r} (soportados: {sorted(SUPPORTED_SEALING)})")
+
+    return reasons
+
 # --- Heurísticas visuales del anillo interior (no son dato de catálogo) ---
 INNER_RING_SHOULDER_RATIO = 0.35      # cuánto sube el hombro entre groove y borde, relativo a (r_rib - r_groove)
 INNER_RING_SHOULDER_Z_RATIO = 0.48      # posición axial del hombro, como fracción de B

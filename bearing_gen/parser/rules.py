@@ -1,9 +1,13 @@
 """
 Parser de partnumbers.
 
-Fabricante, familia y el significado de cada sufijo NO se derivan de ninguna regla:
-se leen tal cual de "partnumber_info" en la ficha de ese producto, dentro de
-bearing_specs.json (sin diccionario compartido entre productos).
+Fabricante y familia se leen tal cual de "partnumber_info" en la ficha de ese
+producto. El significado de cada sufijo (y si afecta a la estimación geométrica
+o a las cotas externas) YA NO se lee de la ficha: se resuelve por "code" contra
+el diccionario compartido skf_suffix_dictionary.json (ver
+bearing_gen.data.suffix_dictionary). La ficha de cada producto solo necesita
+traer el code; meaning es opcional y solo se usa como fallback si el code
+todavía no está catalogado.
 
 Lo único que sí se deriva por regla es bore_mm, y solo como verificación cruzada
 best-effort: si el partnumber sigue el patrón ISO estándar <serie(3 dígitos)>
@@ -18,6 +22,7 @@ verificación cruzada válida y bore_mm se toma directamente del "d" de la ficha
 import re
 
 from bearing_gen.data.specs import load_datasheet
+from bearing_gen.data.suffix_dictionary import resolve as resolve_suffix
 from bearing_gen.models import DataSource, ParsedPartNumber, SuffixMeaning, Value
 
 _PARTNUMBER_RE = re.compile(r"^(?P<series>\d{3})(?P<bore>\d{2})(?P<suffix>[A-Z0-9/\-]*)$")
@@ -42,8 +47,25 @@ def parse_partnumber_record(raw: str, record: dict) -> ParsedPartNumber:
     en el fichero estático."""
     cleaned = raw.strip().upper()
     info = record["partnumber_info"]
+    family = info.get("family")
 
-    suffixes = [SuffixMeaning(**s) for s in info.get("suffixes", [])]
+    suffixes = []
+    unresolved_suffixes = []
+    for raw_suffix in info.get("suffixes", []):
+        code = raw_suffix["code"].strip().upper()
+        meaning, affects_external_dimensions, affects_geometry_estimation, unresolved = resolve_suffix(
+            code, family, raw_suffix.get("meaning")
+        )
+        suffixes.append(
+            SuffixMeaning(
+                code=code,
+                meaning=meaning,
+                affects_external_dimensions=affects_external_dimensions,
+                affects_geometry_estimation=affects_geometry_estimation,
+            )
+        )
+        if unresolved:
+            unresolved_suffixes.append(code)
 
     real_d = record["characteristics"]["d"]
     match = _PARTNUMBER_RE.match(cleaned)
@@ -68,12 +90,13 @@ def parse_partnumber_record(raw: str, record: dict) -> ParsedPartNumber:
     return ParsedPartNumber(
         raw=raw,
         manufacturer=info["manufacturer"],
-        family=info["family"],
+        family=family,
         series_code=series_code,
         bore_code=bore_code,
         bore_mm=bore_mm,
         suffixes=suffixes,
         recognized=True,
+        unresolved_suffixes=unresolved_suffixes,
     )
 
 

@@ -48,12 +48,13 @@ class SuffixMeaning:
 class ParsedPartNumber:
     raw: str
     manufacturer: str
-    family: str
+    family: Optional[str]
     series_code: str
     bore_code: str
     bore_mm: Value
     suffixes: list[SuffixMeaning] = field(default_factory=list)
     recognized: bool = True
+    unresolved_suffixes: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -69,10 +70,10 @@ class BearingSpec:
     b: Optional[Value] = None
     K: Optional[Value] = None
     r1_2: Optional[Value] = None
-    rows: int = 2
+    rows: Optional[int] = 2
     cage_type: str = "steel"
-    sealing: str = "none"
-    bore_type: str = "cylindrical"
+    sealing: Optional[str] = "none"
+    bore_type: Optional[str] = "cylindrical"
 
     @property
     def has_gap_data(self) -> bool:

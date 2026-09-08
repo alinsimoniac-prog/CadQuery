@@ -1,0 +1,515 @@
+{
+  "2CS": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Sheet Steel Reinforced Contact Seal Of Acrylonitrile-Butadiene Rubber (NBR) On Both Sides Of The Bearing. Annular Groove And Three Lubrication Holes In The Outer Ring Covered With A Polymer Band. Lubricated With An Extreme Pressure Bearing Grease According To Temperature Range -20 ~ 110℃, Grease Fill 25% To 35%",
+      "meaning_variants": [
+        {
+          "example_product_id": 513099,
+          "meaning": "Sheet Steel Reinforced Contact Seal Of Acrylonitrile-Butadiene Rubber (NBR) On Both Sides Of The Bearing. Annular Groove And Three Lubrication Holes In The Outer Ring Covered With A Polymer Band. Lubricated With An Extreme Pressure Bearing Grease According To Temperature Range -20 ~ 110℃, Grease Fill 25% To 35%",
+          "occurrences": 9
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "2CS5": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Sheet Steel Reinforced Contact Seal Of Hydrogenated Acrylonitrile Butadiene Rubber (HNBR) On Both Sides",
+      "meaning_variants": [
+        {
+          "example_product_id": 612229,
+          "meaning": "Sheet Steel Reinforced Contact Seal Of Hydrogenated Acrylonitrile Butadiene Rubber (HNBR) On Both Sides",
+          "occurrences": 18
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "2CS5W": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Sheet Steel Reinforced Contact Seal Of Hydrogenated Acrylonitrile Butadiene Rubber (HNBR) On Both Sides. No Relubrication Facility In The Outer Ring",
+      "meaning_variants": [
+        {
+          "example_product_id": 499645,
+          "meaning": "Sheet Steel Reinforced Contact Seal Of Hydrogenated Acrylonitrile Butadiene Rubber (HNBR) On Both Sides. No Relubrication Facility In The Outer Ring",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "2RS": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Sheet Steel Reinforced Contact Seal Of Acrylonitrile-Butadiene Rubber (NBR) On Both Sides Of The Bearing",
+      "meaning_variants": [
+        {
+          "example_product_id": 107363,
+          "meaning": "Sheet Steel Reinforced Contact Seal Of Acrylonitrile-Butadiene Rubber (NBR) On Both Sides Of The Bearing",
+          "occurrences": 32
+        },
+        {
+          "example_product_id": 736513,
+          "meaning": "Sheet Steel Reinforced Contact Seal Of Acrylonitrile-Butadiene Rubber (NBR) On Both Sides Of The Bearing. Annular Groove And Three Lubrication Holes In The Outer Ring Covered With A Polymer Band. Lubricated With An Extreme Pressure Bearing Grease According To Temperature Range -20 ~ 110℃, Grease Fill 25% To 35%",
+          "occurrences": 9
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "2RS5": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Sheet Steel Reinforced Contact Seal Of Hydrogenated Acrylonitrile Butadiene Rubber (HNBR) On Both Sides. Free Space In The Bearing Filled Between 70 And 100% With A High Temperature Grease",
+      "meaning_variants": [
+        {
+          "example_product_id": 4106,
+          "meaning": "Sheet Steel Reinforced Contact Seal Of Hydrogenated Acrylonitrile Butadiene Rubber (HNBR) On Both Sides. Free Space In The Bearing Filled Between 70 And 100% With A High Temperature Grease",
+          "occurrences": 14
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "2RS5W": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Sheet Steel Reinforced Contact Seal Of Hydrogenated Acrylonitrile Butadiene Rubber (HNBR) On Both Sides. No Relubrication Facility In The Outer Ring",
+      "meaning_variants": [
+        {
+          "example_product_id": 612118,
+          "meaning": "Sheet Steel Reinforced Contact Seal Of Hydrogenated Acrylonitrile Butadiene Rubber (HNBR) On Both Sides. No Relubrication Facility In The Outer Ring",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "C": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": null,
+      "affects_geometry_estimation": null,
+      "meaning": "Two Window-Type Steel Cages, Flangeless Inner Ring And Guide Ring Centered On The Inner Ring",
+      "meaning_variants": [
+        {
+          "example_product_id": 497248,
+          "meaning": "Two Window-Type Steel Cages, Flangeless Inner Ring And Guide Ring Centered On The Inner Ring",
+          "occurrences": 9
+        }
+      ],
+      "needs_review": true
+    }
+  },
+  "C2": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "Bearing Internal Clearance Smaller Than Normal",
+      "meaning_variants": [
+        {
+          "example_product_id": 612245,
+          "meaning": "Bearing Internal Clearance Smaller Than Normal",
+          "occurrences": 11
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "C3": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "Internal Clearance Larger Than Normal",
+      "meaning_variants": [
+        {
+          "example_product_id": 2128,
+          "meaning": "Internal Clearance Larger Than Normal",
+          "occurrences": 102
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "C4": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "Bearing Internal Clearance Greater Than C3",
+      "meaning_variants": [
+        {
+          "example_product_id": 2792,
+          "meaning": "Bearing Internal Clearance Greater Than C3",
+          "occurrences": 17
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "C5": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "Bearing Internal Clearance Greater Than C4",
+      "meaning_variants": [
+        {
+          "example_product_id": 612251,
+          "meaning": "Bearing Internal Clearance Greater Than C4",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "CA": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "One-Piece Machined Brass Cage, Double-Pronged, Retaining Flanges On The Inner Ring And Guide Ring Centered On The Inner Ring",
+      "meaning_variants": [
+        {
+          "example_product_id": 617882,
+          "meaning": "One-Piece Machined Brass Cage, Double-Pronged, Retaining Flanges On The Inner Ring And Guide Ring Centered On The Inner Ring",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "CC": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Two Window-Type Steel Cages, Flangeless Inner Ring And Guide Ring Centered On The Inner Ring",
+      "meaning_variants": [
+        {
+          "example_product_id": 104133,
+          "meaning": "Two Window-Type Steel Cages, Flangeless Inner Ring And Guide Ring Centered On The Inner Ring",
+          "occurrences": 133
+        },
+        {
+          "example_product_id": 497042,
+          "meaning": "Spherical Roller Bearing Of C Design But With Enhanced Roller Guidance",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": true
+    }
+  },
+  "E": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "d ≤65mm, Two Window-Type Steel Cages, Flangeless Inner Ring And Guide Centered On The Inner Ring. When d >65 mm Same As <65mm But Guide Ring Centered On The Cages",
+      "meaning_variants": [
+        {
+          "example_product_id": 2128,
+          "meaning": "d ≤65mm, Two Window-Type Steel Cages, Flangeless Inner Ring And Guide Centered On The Inner Ring. When d >65 mm Same As <65mm But Guide Ring Centered On The Cages",
+          "occurrences": 121
+        }
+      ],
+      "needs_review": true
+    },
+    "spherical_roller_thrust_bearing": {
+      "affects_external_dimensions": null,
+      "affects_geometry_estimation": null,
+      "meaning": "Optimized Internal Design",
+      "meaning_variants": [
+        {
+          "example_product_id": 4528,
+          "meaning": "Optimized Internal Design",
+          "occurrences": 24
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "ECA": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Reinforced Roller Complement, One-Piece Machined Brass Cage, Double-Pronged, Retaining Flanges On The Inner Ring, Guide Ring Centered On The Inner Ring",
+      "meaning_variants": [
+        {
+          "example_product_id": null,
+          "meaning": "Reinforced Roller Complement, One-Piece Machined Brass Cage, Double-Pronged, Retaining Flanges On The Inner Ring, Guide Ring Centered On The Inner Ring",
+          "occurrences": 1
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "GEM9": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "Filled To 70 – 100% With SKF LGHB 2 Grease",
+      "meaning_variants": [
+        {
+          "example_product_id": 499645,
+          "meaning": "Filled To 70 – 100% With SKF LGHB 2 Grease",
+          "occurrences": 9
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "JA": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Pressed Cage Of Unhardened Sheet Steel, Centered On The Outer Ring",
+      "meaning_variants": [
+        {
+          "example_product_id": 497987,
+          "meaning": "Pressed Cage Of Unhardened Sheet Steel, Centered On The Outer Ring",
+          "occurrences": 14
+        },
+        {
+          "example_product_id": 104133,
+          "meaning": "Pressed Cage Of Unhardened Sheet Steel, Centred On The Outer Ring",
+          "occurrences": 10
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "K": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Tapered Bore, Taper 1:12",
+      "meaning_variants": [
+        {
+          "example_product_id": 107363,
+          "meaning": "Tapered Bore, Taper 1:12",
+          "occurrences": 98
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "K30": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Tapered Bore, Taper 1:30",
+      "meaning_variants": [
+        {
+          "example_product_id": 4177,
+          "meaning": "Tapered Bore, Taper 1:30",
+          "occurrences": 13
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "M": {
+    "spherical_roller_thrust_bearing": {
+      "affects_external_dimensions": null,
+      "affects_geometry_estimation": null,
+      "meaning": "Machined Brass Cage, Located On The Rolling Elements",
+      "meaning_variants": [
+        {
+          "example_product_id": 4616,
+          "meaning": "Machined Brass Cage, Located On The Rolling Elements",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "M2": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Roller Centered Machined Brass Cage, No Guide Ring",
+      "meaning_variants": [
+        {
+          "example_product_id": 703725,
+          "meaning": "Roller Centered Machined Brass Cage, No Guide Ring",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "Q": {
+    "tapered_roller_bearing_single_row": {
+      "affects_external_dimensions": null,
+      "affects_geometry_estimation": null,
+      "meaning": "TQ-Line Execution. (100% Interchangeable With Basic Designation)",
+      "meaning_variants": [
+        {
+          "example_product_id": 586099,
+          "meaning": "TQ-Line Execution. (100% Interchangeable With Basic Designation)",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "TN9": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Injection Moulded Cage Of Glass Fibre Reinforced Polyamide 6,6. Rolling Element Centred",
+      "meaning_variants": [
+        {
+          "example_product_id": 701782,
+          "meaning": "Injection Moulded Cage Of Glass Fibre Reinforced Polyamide 6,6. Rolling Element Centred",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "VA405": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "Bearings For Vibratory Applications With Surface Hardened Cages",
+      "meaning_variants": [
+        {
+          "example_product_id": 104133,
+          "meaning": "Bearings For Vibratory Applications With Surface Hardened Cages",
+          "occurrences": 20
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "VA406": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "Bearing For Vibrating Applications With PTFE-Coated Bore. Interchangeable with VA405. VA406 can be fitted on the same axle as a VA405, no alterations of the diameter have to be done to go from VA405 to VA406",
+      "meaning_variants": [
+        {
+          "example_product_id": 589744,
+          "meaning": "Bearing For Vibrating Applications With PTFE-Coated Bore. Interchangeable with VA405. VA406 can be fitted on the same axle as a VA405, no alterations of the diameter have to be done to go from VA405 to VA406",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "VA751": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "High Precision And Preloaded Spherical Roller Bearing For Printing Cylinders",
+      "meaning_variants": [
+        {
+          "example_product_id": 616562,
+          "meaning": "High Precision And Preloaded Spherical Roller Bearing For Printing Cylinders",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "VT143": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "Extreme Pressure Grease. Grease Fill 25 to 35% With SKF LGEP2 Grease",
+      "meaning_variants": [
+        {
+          "example_product_id": 107363,
+          "meaning": "Extreme Pressure Grease. Grease Fill 25 to 35% With SKF LGEP2 Grease",
+          "occurrences": 51
+        },
+        {
+          "example_product_id": 612118,
+          "meaning": "Extreme Pressure Grease With A Lithium Thickener Of Consistency 2 To The NLGI Scale For A Temperature Range –20 ~ 110°C (Filled To 25 – 45%)",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": true
+    }
+  },
+  "VT143B": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "Extreme Pressure Grease. Filled to 45 - 60% With LGEP 2 Grease",
+      "meaning_variants": [
+        {
+          "example_product_id": 4106,
+          "meaning": "Extreme Pressure Grease. Filled to 45 - 60% With LGEP 2 Grease",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "W": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Without Annular Groove And Lubrication Holes In Outer Ring",
+      "meaning_variants": [
+        {
+          "example_product_id": 1466,
+          "meaning": "Without Annular Groove And Lubrication Holes In Outer Ring",
+          "occurrences": 9
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "W33": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Lubrication Groove And Three Holes In Bearing Outer Ring",
+      "meaning_variants": [
+        {
+          "example_product_id": 104133,
+          "meaning": "Lubrication Groove And Three Holes In Bearing Outer Ring",
+          "occurrences": 130
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "W502": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": true,
+      "meaning": "Combination Of W22 (Special Reduced Outside Diameter Tolerance For Outer Ring) And W33 (Lubrication Groove And Three Holes In Bearing Outer Ring)",
+      "meaning_variants": [
+        {
+          "example_product_id": 703725,
+          "meaning": "Combination Of W22 (Special Reduced Outside Diameter Tolerance For Outer Ring) And W33 (Lubrication Groove And Three Holes In Bearing Outer Ring)",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  },
+  "W64": {
+    "spherical_roller_bearing": {
+      "affects_external_dimensions": false,
+      "affects_geometry_estimation": false,
+      "meaning": "Solid Oil Filling",
+      "meaning_variants": [
+        {
+          "example_product_id": 624535,
+          "meaning": "Solid Oil Filling",
+          "occurrences": 8
+        }
+      ],
+      "needs_review": false
+    }
+  }
+}

@@ -31,15 +31,23 @@ def build_spec_from_record(raw: str, record: dict) -> BearingSpec:
         b=_optional_value(ficha, "b"),
         K=_optional_value(ficha, "K"),
         r1_2=_optional_value(ficha, "r1_2"),
-        rows=ficha["rows"],
-        cage_type=ficha["cage_type"],
-        sealing=ficha["sealing"],
-        bore_type=ficha["bore_type"],
+        rows=ficha.get("rows"),
+        cage_type=ficha.get("cage_type", "steel"),
+        sealing=ficha.get("sealing"),
+        bore_type=ficha.get("bore_type"),
     )
+
+
+def generate_assembly_from_spec(spec: BearingSpec) -> tuple[cq.Assembly, GeometryEstimate]:
+    """Segunda mitad de generate_assembly, a partir de un BearingSpec ya construido --
+    separada para que quien llame pueda meter check_supported() en medio (spec ya
+    construido, pero antes de gastar tiempo en estimar geometría y construir el sólido)."""
+    geom = estimate_geometry(spec)
+    assembly = build_bearing_assembly(spec, geom)
+    return assembly, geom
 
 
 def generate_assembly(raw: str, record: dict) -> tuple[cq.Assembly, BearingSpec, GeometryEstimate]:
     spec = build_spec_from_record(raw, record)
-    geom = estimate_geometry(spec)
-    assembly = build_bearing_assembly(spec, geom)
+    assembly, geom = generate_assembly_from_spec(spec)
     return assembly, spec, geom
