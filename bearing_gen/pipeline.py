@@ -7,6 +7,7 @@ ensamblaje CAD final. No toca disco: quien llame decide de dónde sale el record
 
 import cadquery as cq
 
+from bearing_gen.cad.orientation import apply_base_view
 from bearing_gen.cad.spherical_roller import build_bearing_assembly
 from bearing_gen.geometry.estimation import estimate_geometry
 from bearing_gen.models import BearingSpec, DataSource, GeometryEstimate, Value
@@ -44,6 +45,7 @@ def generate_assembly_from_spec(spec: BearingSpec) -> tuple[cq.Assembly, Geometr
     construido, pero antes de gastar tiempo en estimar geometría y construir el sólido)."""
     geom = estimate_geometry(spec)
     assembly = build_bearing_assembly(spec, geom)
+    apply_base_view(assembly, spec.partnumber.family)
     return assembly, geom
 
 
