@@ -1,8 +1,11 @@
 """
-Arranca la API buscando un puerto libre en vez de asumir uno fijo -- el default de
-uvicorn (8000) puede estar ocupado por otra cosa en local.
+Arranca la API. Sin --port, busca un puerto libre en vez de asumir uno fijo -- el
+default de uvicorn (8000) puede estar ocupado por otra cosa en local. Con --port se
+fuerza ese puerto en concreto (útil para dejarlo fijo cuando algo de fuera -- otro
+equipo, un proceso Laravel -- necesita una dirección estable en vez de comprobarla
+cada vez).
 
-Uso: python scripts/run_api.py [--host HOST] [--no-reload]
+Uso: python scripts/run_api.py [--host HOST] [--port PORT] [--no-reload]
 """
 
 import argparse
@@ -24,11 +27,12 @@ def find_free_port(host: str) -> int:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=None)
     parser.add_argument("--no-reload", action="store_true")
     args = parser.parse_args()
 
-    port = find_free_port(args.host)
-    print(f"Puerto libre encontrado: {port}")
+    port = args.port if args.port is not None else find_free_port(args.host)
+    print(f"Puerto: {port}" + (" (fijado con --port)" if args.port is not None else " (libre, encontrado automáticamente)"))
     print(f"API disponible en: http://{args.host}:{port}  (docs en http://{args.host}:{port}/docs)")
 
     uvicorn.run("bearing_gen.api.main:app", host=args.host, port=port, reload=not args.no_reload)

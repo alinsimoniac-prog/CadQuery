@@ -5,5 +5,9 @@ __pycache__/
 # Salidas generadas por scripts/generate.py (regenerables, no son código fuente)
 output/
 
+# Diccionario de sufijos: cambia con el uso normal de la API (/suffixes/sync), no
+# con cambios de código -- no es fuente, es dato vivo.
+bearing_gen/data/skf_suffix_dictionary.json
+
 # Configuración local de Claude Code (permisos/preferencias de esta máquina)
 .claude/settings.local.json
